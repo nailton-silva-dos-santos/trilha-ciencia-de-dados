@@ -28,7 +28,7 @@ h1{font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:
 .route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:8px}
 .track{position:absolute;left:8.33%;right:8.33%;top:21px;height:8px;border-radius:4px;background:var(--line)}
 .fill{height:100%;border-radius:4px;background:var(--ink);width:0;transition:width .5s}
-.st{position:relative;text-align:center;padding:0 2px;cursor:pointer;background:none;border:0;color:inherit;font:inherit}
+.st{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:0 2px;cursor:pointer;background:none;border:0;color:inherit;font:inherit}
 .dot{width:50px;height:50px;margin:0 auto 8px;border-radius:50%;background:var(--bg);border:3px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;position:relative;z-index:1}
 .st.full .dot{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .st.part .dot{border-color:var(--ink)}
@@ -41,10 +41,10 @@ h1{font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .sync{font-size:13px;color:var(--mute);margin-left:auto}
 .phase{margin-top:28px;scroll-margin-top:12px}
-.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
 .ph h2{font-size:22px;letter-spacing:-.01em;margin:0}
 .ph span{color:var(--mute);font-size:14px;white-space:nowrap}
-.why{color:var(--mute);margin:8px 0 4px;max-width:70ch;font-size:15px}
+.why{color:var(--mute);margin:8px 0 4px;max-width:70ch;font-size:15px}.why a{color:var(--ink)}
 ul{list-style:none;margin:0;padding:0}
 li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
 li input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ink);cursor:pointer}
@@ -62,14 +62,14 @@ footer{color:var(--mute);font-size:14px}
 label.reset{display:inline-block}
 .iomsg{color:var(--ink);margin:6px 0}
 .iotxt{width:100%;min-height:90px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);color:var(--ink)}
-@media(max-width:600px){.dot{width:38px;height:38px;font-size:11px}.track{top:15px;height:6px}.st small{font-size:11px}.st em{display:none}.big{text-align:left}.sync{margin-left:0;width:100%}}
+@media(max-width:600px){.dot{width:38px;height:38px;font-size:11px}.track{top:15px;height:6px}.st small{font-size:10px;letter-spacing:-.02em}.st em{display:none}.big{text-align:left}.sync{margin-left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
   <div><h1>Trilha de Ciência de Dados</h1>
-  <p class="sub">Curso do Pedro Alves na ordem dele, com estatística e regressão da Profa. Cibele Russo (ICMC/USP) encaixadas antes da modelagem.</p></div>
+  <p class="sub">Curso do Pedro Alves na ordem dele, com estatística e regressão da Profa. Cibele Russo (ICMC/USP) encaixadas antes da modelagem e álgebra linear em paralelo.</p></div>
   <div class="big"><b id="pct">0%</b><span id="cnt">0 de 0 itens</span></div>
 </div></header>
 
@@ -95,7 +95,7 @@ label.reset{display:inline-block}
   </div>
   <p id="iomsg" class="iomsg" hidden></p>
   <textarea id="iotxt" class="iotxt" readonly hidden aria-label="Progresso em JSON"></textarea>
-  <p>O progresso fica salvo só no navegador deste aparelho. Para levar a outro aparelho, exporte aqui e importe lá. As aulas da Udemy abrem pelo curso, sem link por aula; os vídeos da USP estão na lista de cada matéria.</p>
+  <p>O progresso fica salvo só no navegador deste aparelho. Para levar a outro aparelho, exporte aqui e importe lá. As aulas da Udemy abrem pelo curso, sem link por aula; os vídeos da USP estão na lista de cada matéria. Os itens de álgebra linear abrem pelo link no topo da fase.</p>
 </div></footer>
 
 <script>
@@ -103,29 +103,40 @@ label.reset{display:inline-block}
 const UD="https://www.udemy.com/course/python-para-data-science-e-analytics/";
 const CE="https://github.com/alexander-stack1/ciencia-de-dados-cibele-russo/blob/main/materias/estatistica-e-inferencia/videos.md";
 const CR="https://github.com/alexander-stack1/ciencia-de-dados-cibele-russo/blob/main/materias/modelos-de-regressao/videos.md";
-const u=(t,m)=>({t,s:"u",m,url:UD}), c=(t,url=CE)=>({t,s:"c",url}), x=(t,url,n)=>({t,s:"x",url,n});
+const AN="https://www.udemy.com/course/algebra-linear-para-data-science-e-machine-learning/";
+const AP="https://www.udemy.com/course/algebra-linear-com-python/";
+const u=(t,m,n)=>({t,s:"u",m,url:UD,n}), c=(t,url=CE)=>({t,s:"c",url}), x=(t,url,n)=>({t,s:"x",url,n});
+const a=(t,m)=>({t,s:"u",m,url:AN}), o=t=>({t,s:"u",url:AP,n:"Do curso Álgebra Linear com Python"});
 const P=[
  {k:"py",short:"Python",h:"1. Python e análise exploratória",why:"Você já domina boa parte. Passe rápido, mas faça o projeto final.",it:[
   u("Python no Mercado de Trabalho",7),u("Download IDE e Conceitos Básicos Jupyter",10),u("Tipos de Variáveis em Python",22),u("Funções e Métodos",11),u("Listas e Dicionários",19),u("Fechamento Parte 1",2),u("Numpy e Pandas",13),u("Métodos Básicos de Dataframes",11),u("Segmentação de Dados",9),u("Cruzamento de Dados",9),u("Funções Definidas pelo Usuário",11),u("Loops",11),u("Operadores Condicionais",19),u("Visualização de Dados",35),u("Projeto Final - Análise Exploratória de Dados",7),u("Projeto Final - Parte Prática",39)]},
- {k:"est",short:"Estatística",h:"2. Estatística e inferência",why:"A sua lacuna principal e o que mais cai em entrevista. Faça antes do módulo de modelagem.",it:[
+ {k:"alg",short:"Álgebra",h:"2. Álgebra linear (em paralelo)",why:"Corre junto com a trilha a partir do Pandas: alterne os dias, um de álgebra e outro do curso do Pedro Alves. Base para PCA, redes neurais e visão computacional.",link:AN,lt:"Abrir o curso",it:[
+  a("Conteúdo do curso",8),a("Mais sobre DS e ML",1),a("Recursos para download",1),
+  a("Definição",5),a("Equação linear",16),a("Escalares, vetores, matrizes e tensores",12),a("Instalação das bibliotecas",6),a("Escalares e vetores - implementação",5),a("Matrizes e tensores - implementação",11),a("Sistemas lineares",9),a("Sistemas lineares - implementação",9),a("Representação de dados 1",9),a("Representação de dados 2",7),a("Representação de dados - implementação 1",13),a("Representação de dados - implementação 2",8),
+  a("Vetores: Propriedades 1",12),a("Vetores: Propriedades 2",11),a("Vetores: Plotagem",7),a("Vetores: Normas",2),a("Regularização",13),a("Vetor unitário e vetor base",4),a("Vetor transposto",3),a("Vetor ortogonal e ortonormal",9),
+  a("Matrizes: Propriedades 1",12),a("Matrizes: Propriedades 2",13),a("Matrizes: Normas",2),a("Matriz transposta e simétrica",4),a("Matriz diagonal e identidade",7),a("Matriz inversa",7),a("Determinante",2),a("Matriz ortogonal",5),
+  a("Operações 1",10),a("Operações 2",12),a("Operações com escalares",3),a("Operações de redução",4),a("Elemento a elemento",2),a("Multiplicação matricial",3),a("Produto vetorial/escalar/interno",3),a("Regra do cosseno",7),
+  o("Espaço vetorial"),o("Exemplos de espaços vetoriais"),o("Subespaço vetorial"),o("Definição de combinação linear"),o("Dependência linear"),o("Exemplo de dependência linear"),o("Base de um espaço vetorial"),o("Combinação linear: aplicação"),
+  a("Transformações 1",16),a("Transformações 2",9),a("Transformações 3",14),a("Matrizes de espelhamento e escalonamento",8),a("Matrizes de cisalhamento e rotação",6),a("Determinantes",7),a("Matrizes inversas e sistemas lineares",5),a("Eigenvectors e eigenvalues 1",8),a("Eigenvectors e eigenvalues 2",8),a("Eigendecomposition",7),a("Singular value decomposition (SVD)",4),a("Matriz pseudoinversa de Moore-Penrose",5),a("Principal component analysis (PCA)",15),
+  a("Sistema linear - intuição",9),a("Sistema linear - implementação",7),a("Rede neural - intuição",10),a("Rede neural - implementação",9),a("Eigendecomposition - intuição",4),a("Eigendecomposition - implementação",16),a("SVD - intuição",4),a("SVD - implementação",10),a("PCA - intuição",4),a("PCA - implementação",12),a("Semelhança entre dados - intuição",3),a("Semelhança entre dados - implementação",7),a("Exercícios",3),a("Solução 1",15),a("Solução 2",11),a("Considerações finais",2),a("Aula bônus",2)]},
+ {k:"est",short:"Estatística",h:"3. Estatística e inferência",why:"A sua lacuna principal e o que mais cai em entrevista. Faça antes do módulo de modelagem.",it:[
   u("Apêndice 2 - Estatística: Teoria",16),u("Apêndice 2 - Estatística: Prática",6),
   c("Análise Exploratória de Dados (partes 1 e 2)"),c("Probabilidade: independência e probabilidade condicional"),c("Variáveis aleatórias discretas e contínuas"),c("Esperança e variância"),c("Principais modelos probabilísticos discretos"),c("Distribuição Normal e Normal padrão"),c("Teorema do Limite Central e exercícios"),c("Elementos de Inferência Estatística"),c("Estimação pontual: propriedades dos estimadores"),c("Erro padrão do estimador"),c("Intervalos de confiança"),c("Uma conversa sobre testes de hipóteses"),c("Shapiro-Wilk, TLC e teste de hipóteses para a média (Python)"),c("Teste t para amostras independentes"),c("Teste t pareado"),c("Teste qui-quadrado para variáveis qualitativas"),c("ANOVA 1 fator")]},
- {k:"mod",short:"Modelagem",h:"3. Modelagem estatística",why:"Siga o Pedro Alves; as aulas da USP reforçam a teoria logo depois de cada regressão.",it:[
+ {k:"mod",short:"Modelos",h:"4. Modelagem estatística",why:"Siga o Pedro Alves; as aulas da USP reforçam a teoria logo depois de cada regressão.",it:[
   u("Data Cleaning e Data Preparation - Teoria",22),u("Data Cleaning e Data Preparation - Prática",36),u("Detecção de Outliers - Teoria",7),u("Detecção de Outliers - Prática",12),u("Tratamento de Variáveis Categóricas - Teoria",11),u("Tratamento de Variáveis Categóricas - Prática",14),u("Conceitos de Modelagem",19),u("Regressão Linear - Teoria",12),u("Regressão Linear - Prática",13),
   c("Regressão Linear Simples (Inferência)",CR),c("Estimador de mínimos quadrados no modelo linear simples",CE),
   u("Regressão Logística - Teoria",12),u("Regressão Logística - Prática",15),
   c("Regressão logística e MLGs: teoria e aplicação em Python",CR),c("Prática: regressão logística e modelos para resposta binária",CR),
   u("K means Clustering - Teoria",10),u("K Means Clustering - Prática",6),u("Projeto Final - Resolução de Problema Usando Modelagem Preditiva",21)]},
- {k:"ml",short:"Machine Learning",h:"4. Machine Learning",why:"Módulo avançado do curso, na ordem.",it:[
+ {k:"ml",short:"ML",h:"5. Machine Learning",why:"Módulo avançado do curso, na ordem.",it:[
   u("SVM - Teoria",10),u("SVM - Prática",17),u("Naive Bayes - Teoria",15),u("Naive Bayes - Prática",9),u("Árvore de Decisão - Teoria",11),u("Árvore de Decisão - Prática",15),u("Bagging e Boosting",10),u("Random Forest - Teoria",7),u("Random Forest - Prática",26),u("Gradient Boosting, XGBoost e LGBM - Teoria",9),u("Gradient Boosting, XGBoost e LGBM - Prática",12),u("Feature Selection - Teoria",9),u("Feature Selection - Prática",11),u("Cross Validation - Teoria",11),u("Cross Validation - Prática",10),u("Salvando Modelos com Pickle - Teoria",9),u("Salvando Modelos com Pickle - Prática",9),u("Encerramento e Próximos Passos",12)]},
- {k:"pra",short:"Prática",h:"5. Prática e portfólio",why:"Transforma o estudo em algo que aparece no currículo e no GitHub.",it:[
-  x("Google Machine Learning Crash Course","https://developers.google.com/machine-learning/crash-course/","tem opção em português"),
-  x("Kaggle Learn: Intro to Machine Learning","https://www.kaggle.com/learn/intro-to-machine-learning","em inglês"),
+ {k:"pra",short:"Prática",h:"6. Prática e portfólio",why:"Transforma o estudo em algo que aparece no currículo e no GitHub.",it:[
   x("Kaggle: competição Titanic, enviar uma submissão","https://www.kaggle.com/competitions/titanic","em inglês"),
-  x("Escolher um projeto do repositório Machine-Learning-Projects","https://github.com/shsarv/Machine-Learning-Projects","em inglês"),
   x("Projeto próprio: regressão + testes de hipótese com dados públicos (IBGE ou agro de MT), publicado no GitHub","","")]},
- {k:"dep",short:"Depois",h:"6. Depois da trilha",why:"Complementos para quando a base estiver firme.",it:[
-  x("Álgebra Linear com Python (Udemy)","https://www.udemy.com/course/algebra-linear-com-python/",""),
+ {k:"dep",short:"Depois",h:"7. Depois da trilha",why:"Sem prioridade. A teoria clássica de álgebra fica aqui para quando abrir edital de concurso de professor.",link:AP,lt:"Abrir Álgebra Linear com Python",it:[
+  o("Sistemas lineares: o que são e sistemas homogêneos"),o("Forma matricial de sistemas"),o("Solução algébrica de sistemas lineares 1 e 2"),o("Escalonamento"),o("Sistema com um grau de liberdade"),
+  o("Determinantes: conceito e utilidade 1 e 2"),o("Propriedades dos determinantes"),o("Determinantes e matriz inversa"),o("Propriedades das matrizes inversas"),
+  o("Classificação para solução de sistemas lineares"),o("Solução de sistemas lineares com matriz inversa"),o("Representação gráfica de sistemas lineares 1 e 2"),
   u("Apêndice 1 - Automatizando planilhas Excel: Construção do Código",16),u("Apêndice 1 - Automatizando o Script",6)]}
 ];
 P.forEach(p=>p.it.forEach((it,i)=>it.id=p.k+i));
@@ -139,7 +150,7 @@ const $=id=>document.getElementById(id);
 const fmt=m=>m>=60?Math.floor(m/60)+"h"+String(m%60).padStart(2,"0"):m+" min";
 
 function route(){
-  const r=$("route");r.querySelectorAll(".st").forEach(e=>e.remove());
+  const r=$("route");r.style.gridTemplateColumns=`repeat(${P.length},minmax(0,1fr))`;const tk=r.querySelector(".track");tk.style.left=tk.style.right=(50/P.length)+"%";r.querySelectorAll(".st").forEach(e=>e.remove());
   P.forEach(p=>{const n=p.it.length,d=p.it.filter(i=>done[i.id]).length,pc=Math.round(d/n*100);
     const b=document.createElement("button");b.className="st"+(pc===100?" full":d?" part":"");
     b.innerHTML=`<span class="dot">${pc}%</span><small>${esc(p.short)}</small><em>${d}/${n}</em>`;
@@ -157,7 +168,7 @@ function render(){
     if(!items.length)return "";
     const mins=p.it.filter(i=>i.m&&!done[i.id]).reduce((a,i)=>a+i.m,0);
     const d=p.it.filter(i=>done[i.id]).length;
-    return `<div class="phase" id="ph-${p.k}"><div class="ph"><h2>${esc(p.h)}</h2><span>${d}/${p.it.length}${mins?" · falta "+fmt(mins)+" Udemy":""}</span></div><p class="why">${esc(p.why)}</p><ul>${items.map(i=>`<li class="${done[i.id]?"ok":""}"><input type="checkbox" id="cb-${i.id}" data-id="${i.id}" ${done[i.id]?"checked":""}><label for="cb-${i.id}"><span class="tag t-${i.s}">${i.s==="u"?"Udemy":i.s==="c"?"USP":"Prática"}</span>${esc(i.t)}${i.n?`<span class="note">${esc(i.n)}</span>`:""}</label><span class="meta">${i.m?fmt(i.m):""}${i.url&&i.s!=="u"?`<a href="${esc(i.url)}" target="_blank" rel="noopener">abrir</a>`:""}</span></li>`).join("")}</ul></div>`}).join("");
+    return `<div class="phase" id="ph-${p.k}"><div class="ph"><h2>${esc(p.h)}</h2><span>${d}/${p.it.length}${mins?" · falta "+fmt(mins)+" Udemy":""}</span></div><p class="why">${esc(p.why)}${p.link?` <a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.lt)}</a>`:""}</p><ul>${items.map(i=>`<li class="${done[i.id]?"ok":""}"><input type="checkbox" id="cb-${i.id}" data-id="${i.id}" ${done[i.id]?"checked":""}><label for="cb-${i.id}"><span class="tag t-${i.s}">${i.s==="u"?"Udemy":i.s==="c"?"USP":"Prática"}</span>${esc(i.t)}${i.n?`<span class="note">${esc(i.n)}</span>`:""}</label><span class="meta">${i.m?fmt(i.m):""}${i.url&&i.s!=="u"?`<a href="${esc(i.url)}" target="_blank" rel="noopener">abrir</a>`:""}</span></li>`).join("")}</ul></div>`}).join("");
   $("list").innerHTML=html||'<p class="empty">Nenhum item com esses filtros.</p>';
 }
 function persist(){saveLS()}
